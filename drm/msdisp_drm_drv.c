@@ -153,7 +153,7 @@ static void msdisp_drm_handle_page_flip(struct msdisp_drm_pipeline* pipeline)
 
 static void msidsip_drm_timer_func(struct timer_list* t)
 {
-	struct msdisp_drm_device *msdisp = from_timer(msdisp, t, vblank_timer); 
+	struct msdisp_drm_device *msdisp = timer_container_of(msdisp, t, vblank_timer); 
 	struct drm_crtc* crtc;
 	int i;
 
@@ -318,7 +318,7 @@ int msdisp_drm_device_remove(struct drm_device *drm)
 		(void)kfifo_free(&msdisp_drm->pipeline[i].fifo);
 	}
 
-	del_timer(&msdisp_drm->vblank_timer);
+	timer_delete(&msdisp_drm->vblank_timer);
 	msdisp_drm_sysfs_exit(msdisp_drm);
 	drm_dev_unplug(drm);
 

@@ -4,5 +4,5 @@ usbdisp_drm-y := msdisp_plat_drv.o msdisp_plat_dev.o msdisp_drm_drv.o  msdisp_dr
 usbdisp_usb-y := msdisp_usb_drv.o ms9132_hal.o $(usb_hal_o)
 obj-m := usbdisp_drm.o usbdisp_usb.o 
 
-ccflags-y := -isystem include/drm -I$(HAL_PATH) $(CFLAGS) $(EL8FLAG) $(RPIFLAG)
-CFLAGS_usbdisp_usb.o += -I$(HAL_PATH)
+ccflags-y := -isystem include/drm $(if $(HAL_PATH),-I$(HAL_PATH)) $(CFLAGS) $(EL8FLAG) $(RPIFLAG)
+CFLAGS_usbdisp_usb.o += $(if $(HAL_PATH),-I$(HAL_PATH))

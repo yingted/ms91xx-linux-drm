@@ -150,7 +150,9 @@ msdisp_drm_framebuffer_init(struct drm_device *dev,
 		      struct msdisp_drm_gem_object *obj)
 {
 	efb->obj = obj;
-	drm_helper_mode_fill_fb_struct(dev, &efb->base, mode_cmd);
+	drm_helper_mode_fill_fb_struct(dev, &efb->base,
+				       drm_format_info(mode_cmd->pixel_format),
+				       mode_cmd);
 	return drm_framebuffer_init(dev, &efb->base, &msdisp_drmfb_funcs);
 }
 
@@ -166,6 +168,7 @@ int msdisp_drm_fb_get_bpp(uint32_t format)
 struct drm_framebuffer *msdisp_drm_fb_user_fb_create(
 					struct drm_device *dev,
 					struct drm_file *file,
+					const struct drm_format_info *info,
 					const struct drm_mode_fb_cmd2 *mode_cmd)
 {
 	struct drm_gem_object *obj;

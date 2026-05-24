@@ -409,12 +409,9 @@ int msdisp_drm_gem_mmap_offset(struct drm_file *file,
 	struct drm_gem_object *obj;
 	int ret = 0;
 
-	mutex_lock(&dev->struct_mutex);
 	obj = drm_gem_object_lookup(file, handle);
-	if (obj == NULL) {
-		ret = -ENOENT;
-		goto unlock;
-	}
+	if (obj == NULL)
+		return -ENOENT;
 	gobj = to_msdisp_drm_bo(obj);
 
 	ret = msdisp_drm_pin_pages(gobj);
@@ -429,8 +426,6 @@ int msdisp_drm_gem_mmap_offset(struct drm_file *file,
 
  out:
 	drm_gem_object_put(&gobj->base);
- unlock:
-	mutex_unlock(&dev->struct_mutex);
 	return ret;
 }
 
