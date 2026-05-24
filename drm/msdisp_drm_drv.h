@@ -31,9 +31,9 @@
 #else
 #include <drm/drmP.h>
 #endif
-#if KERNEL_VERSION(5, 15, 0) <= LINUX_VERSION_CODE
+#if KERNEL_VERSION(5, 15, 0) <= LINUX_VERSION_CODE && LINUX_VERSION_CODE < KERNEL_VERSION(6, 12, 0)
 #include <drm/drm_legacy.h>
-#else
+#elif KERNEL_VERSION(5, 15, 0) > LINUX_VERSION_CODE
 #include <drm/drm_irq.h>
 #endif
 #include <drm/drm_framebuffer.h>
@@ -132,7 +132,11 @@ struct msdisp_drm_device {
 
 #define to_msdisp_drm(x) container_of(x, struct msdisp_drm_device, drm)
 
+#if LINUX_VERSION_CODE >= KERNEL_VERSION(6, 14, 0)
+void msdisp_platform_device_remove(struct platform_device *pdev);
+#else
 int msdisp_platform_device_remove(struct platform_device *pdev);
+#endif
 
 struct drm_framebuffer *msdisp_drm_fb_user_fb_create(
 				struct drm_device *dev,

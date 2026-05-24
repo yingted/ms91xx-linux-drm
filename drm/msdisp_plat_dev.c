@@ -79,6 +79,14 @@ err_free:
 	return PTR_ERR_OR_ZERO(dev);
 }
 
+#if LINUX_VERSION_CODE >= KERNEL_VERSION(6, 14, 0)
+void msdisp_platform_device_remove(struct platform_device *pdev)
+{
+	struct drm_device *drm = platform_get_drvdata(pdev);
+
+	msdisp_drm_device_remove(drm);
+}
+#else
 int msdisp_platform_device_remove(struct platform_device *pdev)
 {
 	struct drm_device *drm = platform_get_drvdata(pdev);
@@ -86,4 +94,5 @@ int msdisp_platform_device_remove(struct platform_device *pdev)
 	msdisp_drm_device_remove(drm);
 	return 0;
 }
+#endif
 

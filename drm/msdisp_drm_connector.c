@@ -184,9 +184,21 @@ msdisp_drm_detect(struct drm_connector *connector, __always_unused bool force)
     if ((connector_status_connected != msdisp_connector->status) && (connector_status_connected == status)) {
         if (msdisp_connector->edid) {
             kfree(msdisp_connector->edid);
+            msdisp_connector->edid = NULL;
         }
 
+#if LINUX_VERSION_CODE >= KERNEL_VERSION(6, 14, 0)
+        {
+            const struct drm_edid *drm_edid;
+            drm_edid = drm_edid_read_custom(connector, msdisp_drm_get_edid_block, pipeline);
+            if (drm_edid) {
+                msdisp_connector->edid = drm_edid_duplicate(drm_edid_raw(drm_edid));
+                drm_edid_free(drm_edid);
+            }
+        }
+#else
         msdisp_connector->edid = drm_do_get_edid(connector, msdisp_drm_get_edid_block, pipeline);
+#endif
 	    if (!msdisp_connector->edid) {
             DRM_ERROR("get edid failed!\n");
 		    return connector_status_disconnected;

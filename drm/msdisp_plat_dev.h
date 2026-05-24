@@ -28,7 +28,11 @@ struct platform_device *msdisp_platform_dev_create(struct platform_device_info *
 void msdisp_platform_dev_destroy(struct platform_device *dev);
 
 int msdisp_platform_device_probe(struct platform_device *pdev);
+#if LINUX_VERSION_CODE >= KERNEL_VERSION(6, 14, 0)
+void msdisp_platform_device_remove(struct platform_device *pdev);
+#else
 int msdisp_platform_device_remove(struct platform_device *pdev);
+#endif
 
 #endif
 

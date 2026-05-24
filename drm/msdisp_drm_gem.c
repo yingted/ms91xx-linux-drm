@@ -15,6 +15,7 @@
 
 #include <linux/sched.h>
 #include <linux/version.h>
+#include <linux/vmalloc.h>
 #if KERNEL_VERSION(5, 18, 0) <= LINUX_VERSION_CODE
 #include <linux/mm.h>
 #endif
@@ -34,8 +35,10 @@
 #include <linux/dma-buf.h>
 #include <drm/drm_cache.h>
 
-#if KERNEL_VERSION(5, 16, 0) <= LINUX_VERSION_CODE
+#if KERNEL_VERSION(5, 16, 0) <= LINUX_VERSION_CODE && LINUX_VERSION_CODE < KERNEL_VERSION(6, 12, 0)
 MODULE_IMPORT_NS(DMA_BUF);
+#elif LINUX_VERSION_CODE >= KERNEL_VERSION(6, 12, 0)
+MODULE_IMPORT_NS("DMA_BUF");
 #endif
 
 #if KERNEL_VERSION(5, 11, 0) <= LINUX_VERSION_CODE || defined(EL8)

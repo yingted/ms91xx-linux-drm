@@ -39,7 +39,11 @@
 #include "usb_hal_interface.h"
 
 #if KERNEL_VERSION(5, 10, 0) <= LINUX_VERSION_CODE
+#if LINUX_VERSION_CODE < KERNEL_VERSION(6, 12, 0)
 MODULE_IMPORT_NS(usbdisp_drm);
+#else
+MODULE_IMPORT_NS("usbdisp_drm");
+#endif
 #endif
 
 #define MOD_VER							"1.1.0"

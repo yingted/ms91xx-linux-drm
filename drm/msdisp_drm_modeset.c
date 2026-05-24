@@ -34,6 +34,7 @@
 #endif
 
 #include <linux/dma-buf.h>
+#include <linux/vmalloc.h>
 
 
 #include "msdisp_drm_drv.h"
