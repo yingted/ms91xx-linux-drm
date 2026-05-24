@@ -244,6 +244,7 @@ static int ms9132_hid_report(struct usb_device*udev, int is_set, void* report, i
     unsigned int pipe;
     int timeout;
     int rtn;
+    int retry;
     u8* buf = NULL;
 
     buf = kmalloc(len, GFP_KERNEL);
@@ -266,8 +267,20 @@ static int ms9132_hid_report(struct usb_device*udev, int is_set, void* report, i
     value = MS9132_REQUEST_VALUE;
     index = MS9132_REQUEST_INTERFACE;
 
-    rtn = usb_control_msg(udev, pipe, req, req_type,
-        value, index, buf, len, timeout);
+    for (retry = 0; retry < 3; retry++) {
+        rtn = usb_control_msg(udev, pipe, req, req_type,
+            value, index, buf, len, timeout);
+
+        if (rtn >= 0)
+            break;
+
+        if (rtn == -EPROTO) {
+            /* transient power domain timing issue on some SoCs */
+            msleep(50);
+            continue;
+        }
+        break;
+    }
 
     if (rtn < 0) {
         u8* tmp = (u8*)report;
