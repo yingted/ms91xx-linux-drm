@@ -15,6 +15,9 @@
 #include <linux/version.h>
 #include <linux/jiffies.h>
 #include <linux/spinlock.h>
+#if LINUX_VERSION_CODE >= KERNEL_VERSION(6, 7, 0)
+#include <linux/fs.h>
+#endif
 #if KERNEL_VERSION(5, 16, 0) <= LINUX_VERSION_CODE
 #include <drm/drm_ioctl.h>
 #include <drm/drm_file.h>
@@ -63,6 +66,9 @@ static const struct vm_operations_struct msdisp_drm_gem_vm_ops = {
 
 static const struct file_operations msdisp_drm_driver_fops = {
 	.owner = THIS_MODULE,
+#if LINUX_VERSION_CODE >= KERNEL_VERSION(6, 7, 0)
+	.fop_flags = FOP_UNSIGNED_OFFSET,
+#endif
 	.open = drm_open,
 	.mmap = msdisp_drm_gem_mmap,
 	.poll = drm_poll,
