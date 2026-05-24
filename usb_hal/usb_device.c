@@ -271,11 +271,17 @@ static int ms9132_hid_report(struct usb_device*udev, int is_set, void* report, i
         rtn = usb_control_msg(udev, pipe, req, req_type,
             value, index, buf, len, timeout);
 
-        if (rtn >= 0)
+        if (rtn >= 0) {
+            if (retry > 0)
+                dev_info(&udev->dev, "ms9132 %s report succeeded on retry %d\n",
+                    is_set ? "set" : "get", retry);
             break;
+        }
 
         if (rtn == -EPROTO) {
             /* transient power domain timing issue on some SoCs */
+            dev_info(&udev->dev, "ms9132 %s report retry %d after -EPROTO (intf=%u)\n",
+                is_set ? "set" : "get", retry + 1, index);
             msleep(50);
             continue;
         }

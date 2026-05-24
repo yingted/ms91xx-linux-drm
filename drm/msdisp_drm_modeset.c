@@ -257,13 +257,13 @@ msdisp_crtc_cursor_set(struct drm_crtc *crtc, struct drm_file *file_priv,
 	struct msdisp_drm_pipeline* pipeline = get_pipeline_by_crtc(crtc);
 
 	if (!pipeline) {
-		//printk("msdisp: set cursor no pipeline.\n");
+		printk("msdisp: set cursor no pipeline.\n");
 		return ret;
 	}
 
 	usb_hal = pipeline->usb_hal;
 	if (!usb_hal) {
-		//printk("msdisp: set cursor usb_hal is null.\n");
+		printk("msdisp: set cursor usb_hal is null.\n");
 		return ret;
 	}
 	if (buffer_handle == 0) {

@@ -1,0 +1,12 @@
+*.o
+*.o.d
+*.ko
+*.mod
+*.mod.c
+*.mod.o
+*.symversions
+.*.cmd
+.*.o.d
+Module.symvers
+modules.order
+/modpost

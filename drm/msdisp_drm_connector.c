@@ -118,7 +118,7 @@ static int msdisp_drm_get_modes(struct drm_connector *connector)
 	if (msdisp_connector->edid) {
         cnt = drm_add_edid_modes(connector, msdisp_connector->edid);
 		vic_cnt = msdisp_drm_add_modes_by_cea_vic(connector);
-        //dev_info(connector->dev->dev, "add %d edid modes %d vic modes\n", cnt, vic_cnt);
+        dev_info(connector->dev->dev, "add %d edid modes %d vic modes\n", cnt, vic_cnt);
 		return cnt + vic_cnt;
     }
 	return 0;
