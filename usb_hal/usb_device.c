@@ -605,6 +605,9 @@ s32 ms9132_get_edid(struct usb_device* udev, misctiming_t* timing, u8 detail_cou
         u16 addr = MS9132_XDATA_REG_EDID + block * MS9132_EDID_BLOCK_LEN;
 
         ret = ms9132_read_xdata(udev, addr, buf, (u16)len);
+        dev_info(&udev->dev, "EDID read block=%d addr=0x%04x ret=%d first_bytes=%02x %02x %02x %02x %02x %02x %02x %02x\n",
+            block, addr, ret,
+            buf[0], buf[1], buf[2], buf[3], buf[4], buf[5], buf[6], buf[7]);
     }
 
     edid_update_detailed_timing(buf, timing, detail_count, block);
