@@ -1,8 +1,10 @@
-usb_hal_o += $(addprefix ../usb_hal/, $(USB_HAL))
+HAL_PATH := $(src)/usb_hal
+USB_HAL := hal_adaptor.o usb_device.o usb_hal_interface.o usb_hal_sysfs.o usb_hal_thread.o
+
+ccflags-y := -I$(HAL_PATH) $(CFLAGS) $(EL8FLAG) $(RPIFLAG)
+
+usb_hal_o += $(addprefix usb_hal/, $(USB_HAL))
 usbdisp_drm-y := msdisp_plat_drv.o msdisp_plat_dev.o msdisp_drm_drv.o  msdisp_drm_modeset.o  msdisp_drm_gem.o  \
 	msdisp_drm_fb.o  msdisp_drm_encoder.o  msdisp_drm_connector.o msdisp_drm_interface.o msdisp_drm_sysfs.o msdisp_common_util.o msdisp_drm_mode.o
 usbdisp_usb-y := msdisp_usb_drv.o ms9132_hal.o $(usb_hal_o)
-obj-m := usbdisp_drm.o usbdisp_usb.o 
-
-ccflags-y := -isystem include/drm $(if $(HAL_PATH),-I$(HAL_PATH)) $(CFLAGS) $(EL8FLAG) $(RPIFLAG)
-CFLAGS_usbdisp_usb.o += $(if $(HAL_PATH),-I$(HAL_PATH))
+obj-m := usbdisp_drm.o usbdisp_usb.o
